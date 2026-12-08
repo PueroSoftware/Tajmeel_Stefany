@@ -1,6 +1,6 @@
 // js/galeria.js
 // Control de sliders de galería con desplazamiento continuo en direcciones opuestas.
-// Requiere el HTML generado por includes/slider.php (contenedor .slider-wrapper con .slider-track e imágenes duplicadas).
+// Requiere un contenedor .slider-wrapper con .slider-track e imágenes duplicadas.
 
 (function () {
   "use strict";

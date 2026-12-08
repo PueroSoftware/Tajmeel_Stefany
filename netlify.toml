@@ -1,16 +1,5 @@
 # Netlify Configuration File
 
-# Redirects y reglas de enrutamiento
-[[redirects]]
-  from = "/galeria.php"
-  to = "/galeria.html"
-  status = 301
-
-[[redirects]]
-  from = "/Contacto.php"
-  to = "/Contacto.html"
-  status = 301
-
 # Configuración del formulario de contacto
 [[forms]]
   name = "contacto"

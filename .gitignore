@@ -1,7 +1,3 @@
-# Archivos de configuración sensibles
-email_config.php
-phpmailer_config.php
-
 # Datos y registros
 data/
 *.csv
@@ -16,9 +12,6 @@ desktop.ini
 *.log
 *.bak
 *~
-
-# Carpetas de vendor/dependencias
-vendor/phpmailer.zip
 
 # Archivos comprimidos
 *.rar

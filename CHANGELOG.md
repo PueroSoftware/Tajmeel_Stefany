@@ -7,6 +7,24 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [1.1.0] - 2026-12-08
+
+### 🗑️ Eliminado
+- Archivos PHP legacy (`Contacto.php`, `galeria.php`, `smtp_mailer.php`,
+  `email_config.example.php`, `includes/slider.php`)
+- Configuración de Five Server (`fiveserver.config.js`, `js/fiveserver.config.js`)
+- Redirecciones PHP en `netlify.toml`
+
+### 🔒 Seguridad
+- Se deja de exponer el código fuente PHP en Vercel (era servido como texto plano)
+
+### 📝 Documentación
+- `README.md`: actualizado stack tecnológico, instalación y deploy
+- `.gitignore`: limpiado de referencias PHP obsoletas
+- Comentarios en `css/contacto.css` y `js/galeria.js`
+
+---
+
 ## [1.0.0] - 2025-11-08
 
 ### ✨ Agregado

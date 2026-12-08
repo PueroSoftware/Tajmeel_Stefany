@@ -15,10 +15,9 @@ Sitio web profesional para venta de jabones artesanales y velas aromáticas con 
 ## 🚀 Tecnologías
 
 - **Frontend:** HTML5, CSS3, Bootstrap 5.2.3, JavaScript ES6+
-- **Backend:** PHP 7.4+/8.1+
-- **Email:** SimpleSMTPMailer (envío directo SMTP)
-- **Servidor:** Apache (XAMPP/WAMP/LAMP)
-- **Íconos:** Font Awesome 6.5.0
+- **Hosting:** Vercel (estático)
+- **Formularios:** Netlify Forms (vía `data-netlify`)
+- **Íconos:** Font Awesome 6.5.0 + Bootstrap Icons 1.11.1
 
 ---
 
@@ -31,109 +30,44 @@ git clone https://github.com/PueroSoftware/Tajmeel_Stefany.git
 cd Tajmeel_Stefany
 ```
 
-### 2. Configurar servidor local
+### 2. Desarrollo local
 
-Mueve el proyecto a tu carpeta web según tu entorno:
-
-- **XAMPP (Windows):** `C:\xampp\htdocs\Website`
-- **WAMP (Windows):** `C:\wamp\www\Website`
-- **LAMP (Linux):** `/var/www/html/Website`
-- **MAMP (Mac):** `/Applications/MAMP/htdocs/Website`
-
-### 3. Configurar email (SOLO para versión PHP)
-
-⚠️ **Si usas Netlify:** Salta este paso. El formulario usa Netlify Forms automáticamente.
-
-**Para hosting con PHP (XAMPP/InfinityFree/Hostinger):**
-
-**Paso 1:** Copia el archivo de ejemplo
+Sirve los archivos estáticos con cualquier servidor HTTP:
 
 ```bash
-cp email_config.example.php email_config.php
+# Python (incluido en la mayoría de sistemas)
+python3 -m http.server 5500
+
+# Node.js (si tienes npx)
+npx serve
+
+# PHP (si lo tienes instalado)
+php -S localhost:5500
 ```
 
-**Paso 2:** Edita `email_config.php` y configura tus credenciales:
-
-```php
-return [
-    'host' => 'smtp.aol.com',
-    'port' => 587,
-    'username' => 'tu-email@aol.com',  // ← Cambia esto
-    'password' => 'TU_CONTRASEÑA_AQUI', // ← Cambia esto
-    'from_name' => 'Tajmeel Stefany',
-    'from_email' => 'tu-email@aol.com'  // ← Cambia esto
-];
-```
-
-⚠️ **IMPORTANTE - Verificación en 2 pasos:**
-
-Si tu cuenta de AOL tiene verificación en 2 pasos:
-1. Ve a: https://login.aol.com/account/security
-2. Busca "Contraseñas de aplicación" o "App Passwords"
-3. Genera una nueva contraseña de aplicación
-4. Usa **esa contraseña** en lugar de tu contraseña normal
-
-### 4. Crear directorio de datos
-
-**Windows (PowerShell):**
-```powershell
-mkdir data
-```
-
-**Linux/Mac:**
-```bash
-mkdir data
-chmod 775 data
-```
-
-Este directorio guarda los mensajes como respaldo si falla el envío por email.
+Luego abre `http://localhost:5500` en el navegador.
 
 ---
 
 ## 🌐 Uso
 
-### Opción 1: Deploy en Netlify (Recomendado - Gratis)
+### Deploy en Vercel (actual)
 
-1. **Sube a GitHub** (ya está hecho ✅)
+El sitio está desplegado en **Vercel**: `https://tajmeel-stefany.vercel.app/`
 
-2. **Conecta con Netlify:**
-   - Ve a: https://app.netlify.com/
-   - Click en "Add new site" > "Import an existing project"
-   - Conecta tu repositorio de GitHub
-   - Build settings:
-     - Build command: (dejar vacío)
-     - Publish directory: `/`
-   - Click "Deploy site"
+Vercel sirve archivos estáticos automáticamente:
+1. Conecta el repo de GitHub en Vercel
+2. Build command: (vacío)
+3. Output directory: `/` (raíz)
+4. Deploy automático en cada push a `main`
 
-3. **Configurar Netlify Forms:**
-   - En tu dashboard de Netlify, ve a "Forms"
-   - Los formularios se detectarán automáticamente
-   - Recibirás emails de notificación en tu cuenta de Netlify
-   - Opcional: Configura notificaciones de email en Settings > Forms > Form notifications
+### Formulario de contacto
 
-4. **¡Listo!** Tu sitio estará en: `https://tu-sitio.netlify.app`
+El formulario usa `data-netlify="true"` en `Contacto.html`. Para que funcione:
+- **En Netlify:** funciona nativamente
+- **En Vercel:** requiere un endpoint externo (ej. Formspree, GetForm, o tu propio API)
 
-**Ventajas de Netlify:**
-- ✅ Hosting gratis e ilimitado
-- ✅ HTTPS automático
-- ✅ Formularios integrados (100 envíos/mes gratis)
-- ✅ Deploy automático desde GitHub
-- ✅ CDN global (super rápido)
-
----
-
-### Opción 2: Hosting con PHP (XAMPP/Hostinger/InfinityFree)
-
-**Para desarrollo local:**
-
-Abre tu navegador en:
-```
-http://localhost/Website/
-```
-
-**Para producción:**
-
-Sube todos los archivos por FTP a tu hosting PHP y configura `email_config.php`.
+**Alternativa actual:** botón de WhatsApp funcional en todas las páginas.
 
 ---
 
@@ -145,8 +79,6 @@ Sube todos los archivos por FTP a tu hosting PHP y configura `email_config.php`.
 - `Contacto.html` - Formulario de contacto (Netlify Forms)
 - `vcard1.html` - `vcard5.html` - Páginas de beneficios de productos
 
-⚠️ **Nota para Netlify:** Este proyecto usa Netlify Forms para el formulario de contacto. Los archivos `.php` son versiones alternativas para hosting con soporte PHP.
-
 ---
 
 ## 📄 Estructura del Proyecto
@@ -155,15 +87,10 @@ Sube todos los archivos por FTP a tu hosting PHP y configura `email_config.php`.
 Website/
 ├── index.html              # Página principal
 ├── about.html              # Nosotros
-├── galeria.html            # Galería de productos (HTML puro)
-├── galeria.php             # Galería de productos (versión PHP)
+├── galeria.html            # Galería de productos
 ├── Contacto.html           # Formulario de contacto (Netlify Forms)
-├── Contacto.php            # Formulario de contacto (versión PHP/SMTP)
 ├── gracias.html            # Página de agradecimiento
 ├── vcard1-5.html           # Páginas de beneficios
-├── smtp_mailer.php         # Clase SimpleSMTPMailer (solo PHP)
-├── email_config.php        # ⚠️ Configuración SMTP (no incluido, solo PHP)
-├── email_config.example.php # Plantilla de configuración
 ├── assets/
 │   ├── img/                # Imágenes del sitio
 │   ├── galeria/            # Imágenes de galería
@@ -180,48 +107,7 @@ Website/
 │   ├── animation_home.js   # Animaciones del home
 │   ├── vcard.js            # Funcionalidad vcards
 │   └── galeria.js          # Funcionalidad galería
-├── includes/
-│   └── slider.php          # Componente slider
-├── data/                   # Almacenamiento de respaldo (gitignored)
-└── _pginfo/                # Información de proyecto
 ```
-
----
-
-## ⚙️ Configuración del Sistema de Email
-
-### Estado Actual
-
-El formulario de contacto usa **SimpleSMTPMailer** con sistema híbrido:
-1. ✅ Intenta enviar por email usando SMTP directo
-2. 🔄 Si falla, guarda en `data/contacto_registros.csv` como respaldo
-
-### Archivos del Sistema
-
-- **`Contacto.php`** - Formulario principal con validación
-- **`smtp_mailer.php`** - Clase SimpleSMTPMailer para envío SMTP
-- **`email_config.php`** - ⚠️ Configuración de credenciales (debes crearlo)
-- **`email_config.example.php`** - Plantilla de configuración
-- **`data/contacto_registros.csv`** - Respaldo de mensajes
-
-### Probar el Formulario
-
-1. Configura `email_config.php` con tu contraseña
-2. Abre: `http://localhost/Website/Contacto.php`
-3. Llena y envía el formulario
-4. Verifica:
-   - ✅ **Éxito:** Mensaje "Tu mensaje ha sido enviado exitosamente" + email recibido
-   - ⚠️ **Fallo:** Mensaje guardado en `data/contacto_registros.csv`
-
-### Solución de Problemas
-
-| Problema | Solución |
-|----------|----------|
-| Email no llega | Revisa spam/correo no deseado |
-| Error de conexión | Verifica puerto 587 abierto y conexión a internet |
-| Error de autenticación | Verifica contraseña en `email_config.php` |
-| 2FA activado | Usa contraseña de aplicación de AOL |
-| Guardado en CSV | Email falló, revisa `data/contacto_registros.csv` |
 
 ---
 
@@ -264,7 +150,7 @@ Edita los enlaces en el footer de `index.html` (líneas 263-266):
 </a>
 ```
 
-Replica los cambios en: `about.html`, `galeria.php`, `vcard1-5.html`
+Replica los cambios en: `about.html`, `galeria.html`, `vcard1-5.html`
 
 ### WhatsApp Flotante
 
@@ -286,26 +172,17 @@ Cambia `593964039291` por tu número (código de país + número sin +)
 El proyecto incluye `.gitignore` para proteger archivos sensibles:
 
 ```gitignore
-# Configuración sensible
-email_config.php
-
 # Datos de usuarios
 data/
-
-# Dependencias (si usas Composer)
-vendor/
 
 # Logs
 *.log
 ```
 
-⚠️ **NUNCA** subas `email_config.php` a repositorios públicos de GitHub.
-
 ### Validación de Formularios
 
 - Validación client-side: JavaScript
-- Validación server-side: PHP con `htmlspecialchars()` y `filter_var()`
-- Protección XSS integrada
+- Protección XSS integrada (escape en formularios Netlify)
 
 ---
 
