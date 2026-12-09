@@ -1,0 +1,193 @@
+/* ==========================================================================
+   HOME.CSS — Estilos específicos de la portada
+   Carga DESPUÉS de base.css
+   ========================================================================== */
+
+/* ── Logo ─── */
+#Logo {
+  padding-left: 10px;
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+/* ── Slogan (id real en HTML es #slogan, minúscula) ─── */
+#slogan {
+  border-bottom-style: ridge;
+  padding: 10px;
+  font-weight: bold;
+  justify-content: flex-end;
+  margin-top: 15px;
+  width: 100%;
+  display: block;
+}
+
+/* ── Botones home (sobrescribe .btn-home de base.css) ─── */
+.btn-home {
+  width: 200px;
+  height: 50px;
+  text-align: center;
+  font-size: 16px;
+  margin-right: 20px;
+  background-color: var(--color-primary) !important;
+}
+
+/* ── Animaciones home ─── */
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animated-fade-slide {
+  animation: fadeSlideUp 1.2s ease-out forwards;
+  opacity: 0;
+}
+.cta { padding-bottom: 20%; }
+
+/* ── Navbar ajustes home ─── */
+@media (min-width: 992px) {
+  .navbar .nav-link { font-size: 1.15rem; padding-left: .9rem; padding-right: .9rem; }
+  .navbar .btn { font-size: 0.95rem; }
+}
+@media (max-width: 991.98px) { .navbar .nav-link { font-size: 1.05rem; } }
+
+/* ── Masthead home (diferente padding que base.css) ─── */
+.masthead {
+  padding-top: 3rem !important;
+  padding-bottom: 2rem !important;
+}
+.masthead .slider,
+.slider { margin: 0 !important; padding: 0 !important; }
+.masthead .slider img,
+.slider img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  transform: scale(1.15);
+  transform-origin: center;
+  transition: transform .25s ease;
+  display: block;
+}
+@media (max-width: 768px) {
+  .masthead { padding-top: 2rem !important; padding-bottom: 1rem !important; }
+  .masthead .slider img,
+  .slider img { height: 240px; transform: scale(1.05); }
+  #Logo { width: 80% !important; max-width: 150px; padding-left: 5px; }
+  #slogan { font-size: 1.5rem !important; padding: 5px; margin-top: 10px !important; }
+}
+
+/* ── Texto .small color marca ─── */
+.small { color: var(--brand-300) !important; }
+
+/* ── Sección animada (canvas) ─── */
+#seccion-animada {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  background-color: var(--brand-500);
+}
+#seccion-animada canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block; z-index: 0;
+}
+#seccion-animada .contenido {
+  position: relative; z-index: 1;
+  color: white; text-align: center;
+  top: 50%; transform: translateY(-50%);
+  font-family: var(--font-body);
+}
+
+/* ── Footer home (fuerza negro) ─── */
+footer { background-color: var(--color-dark) !important; }
+footer * { background-color: transparent !important; }
+footer.bg-black { background-color: var(--color-dark) !important; }
+
+/* ── Botón flotante WhatsApp (verde WhatsApp, no marca) ─── */
+.contact-bubble {
+  position: fixed; bottom: 30px; right: 30px;
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite;
+}
+.contact-bubble:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37,211,102,.4); }
+.contact-bubble i { font-size: 28px; color: white; }
+@keyframes pulse {
+  0%,100% { box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+  50% { box-shadow: 0 4px 20px rgba(37,211,102,.6); }
+}
+
+/* ── Modal contacto (estilos home) ─── */
+.contact-modal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.7); z-index: 1100;
+  align-items: center; justify-content: center;
+}
+.contact-modal.show { display: flex; animation: fadeIn 0.3s ease; }
+.contact-modal-content {
+  background: white; padding: 30px; border-radius: 20px;
+  max-width: 400px; width: 90%; position: relative;
+  animation: slideUp 0.3s ease;
+}
+.close-modal {
+  position: absolute; top: 15px; right: 15px;
+  background: transparent; border: none; font-size: 24px;
+  cursor: pointer; color: #666; transition: color 0.3s;
+}
+.close-modal:hover { color: #000; }
+.contact-modal-content h3 { text-align: center; color: #333; margin-bottom: 20px; }
+.contact-options { display: flex; flex-direction: column; gap: 15px; }
+.contact-option {
+  display: flex; align-items: center; gap: 15px;
+  padding: 15px 20px; border-radius: 12px;
+  text-decoration: none; font-size: 18px; font-weight: 600;
+  transition: all 0.3s ease;
+}
+.whatsapp-option { background: #25d366; color: white; }
+.whatsapp-option:hover { background: #20ba5a; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37,211,102,.3); color: white; }
+.telegram-option { background: #0088cc; color: white; }
+.telegram-option:hover { background: #006fa8; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,136,204,.3); color: white; }
+.contact-option i { font-size: 28px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (max-width: 768px) {
+  .contact-bubble { width: 55px; height: 55px; bottom: 20px; right: 20px; }
+  .contact-bubble i { font-size: 24px; }
+  .contact-modal-content { padding: 15px; }
+}
+
+/* ── Slider home (carrusel aromas) ─── */
+.slider-wrapper {
+  width: 100%; height: 250px; overflow: hidden; position: relative;
+  margin: 0 auto;
+  box-shadow: 0 4px 15px rgba(0,0,0,.2);
+  background: linear-gradient(to right, #f5f5f5, #e0e0e0);
+}
+.slider-track {
+  display: flex; gap: 10px; width: max-content; height: 100%;
+  animation: scroll 45s linear infinite; padding-right: 10px;
+}
+.slider-img-large {
+  height: 100%; width: auto; border-radius: 10px;
+  object-fit: cover; transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.slider-img-large:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+.slider-wrapper:hover .slider-track { animation-play-state: paused; }
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@media (max-width: 900px) { .slider-wrapper { height: 300px; } }
+@media (max-width: 600px) { .slider-wrapper { height: 220px; } }
+
+/* ── Footer social home (hover azul marca) ─── */
+.social-icons { display: flex; justify-content: center; gap: 15px; }
+.social-link { color: white; font-size: 1.4rem; transition: color 0.3s ease, transform 0.3s ease; }
+.social-link:hover { color: var(--brand-300); transform: scale(1.2); }
+
+/* ── Video hero circle (fondo gris) ─── */
+.masthead-device-mockup .circle { fill: #b0b0b0; }

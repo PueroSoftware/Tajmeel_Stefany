@@ -1,0 +1,39 @@
+/* ==========================================================================
+   ABOUT.CSS — Estilos específicos de /about
+   Carga DESPUÉS de base.css
+   ========================================================================== */
+
+#Logo {
+  padding-left: 10px;
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+/* Nota: en HTML el id es #slogan (minúscula), no #Slogan */
+#slogan {
+  border-bottom-style: ridge;
+  padding: 10px;
+  font-weight: bold;
+  justify-content: flex-end;
+  margin-top: 15px;
+  width: 100%;
+  display: block;
+}
+
+#vision,
+#mision {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+footer { background-color: var(--color-dark) !important; }
+footer * { background-color: transparent !important; }
+footer.bg-black { background-color: var(--color-dark) !important; }
+
+/* Imágenes misión/visión - tamaño fijo si se usa */
+.col-sm {
+  width: 450px;
+  height: 450px;
+}
