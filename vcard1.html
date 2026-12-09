@@ -3,18 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Descubre los beneficios de nuestros jabones artesanales de glicerina. Naturales, hidratantes y perfectos para todo tipo de piel.">
-  <meta name="keywords" content="jabones glicerina, jabones artesanales, beneficios jabones naturales, cuidado piel">
-  <meta property="og:title" content="Jabones de Glicerina - Tajmeel Stefany" />
-  <meta property="og:description" content="Jabones artesanales con ingredientes 100% naturales." />
-  <meta property="og:image" content="https://tajmeel-stefany.vercel.app/assets/img/isologo.png" />
+  <meta name="description" content="Jabones artesanales clásicos: Floral, Canela, Lavanda, Rosa y Vainilla. Naturales, hidratantes y con aromas tradicionales.">
+  <meta name="keywords" content="jabón floral, jabón canela, jabón lavanda, jabón rosa, jabón vainilla, jabones artesanales, jabones naturales">
+  <meta property="og:title" content="Jabones Clásicos - Tajmeel Stefany" />
+  <meta property="og:description" content="Nuestra línea clásica: Floral, Canela, Lavanda, Rosa y Vainilla. Jabones 100% naturales." />
+  <meta property="og:image" content="https://tajmeel-stefany.vercel.app/assets/vcard/floral1.webp" />
   <meta property="og:url" content="https://tajmeel-stefany.vercel.app/vcard1" />
-  <title>Jabones de Glicerina | Tajmeel Stefany</title>
+  <title>Jabones Clásicos | Tajmeel Stefany</title>
   <link rel="canonical" href="https://tajmeel-stefany.vercel.app/vcard1" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link href="/css/base.css" rel="stylesheet"/>
   <link href="/css/pages/vcard.css" rel="stylesheet"/>
+
+  <!-- Datos estructurados (JSON-LD): catálogo de jabones clásicos -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Jabones Clásicos",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Product",
+          "name": "Jabón Floral",
+          "image": "https://tajmeel-stefany.vercel.app/assets/vcard/floral1.webp",
+          "description": "Jabón artesanal con fragancia floral fresca y duradera. Hidrata, aporta antioxidantes y estimula la regeneración celular.",
+          "brand": { "@type": "Brand", "name": "Tajmeel Stefany" },
+          "category": "Jabones artesanales",
+          "url": "https://tajmeel-stefany.vercel.app/vcard1"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Product",
+          "name": "Jabón de Canela",
+          "image": "https://tajmeel-stefany.vercel.app/assets/vcard/canela1.webp",
+          "description": "Jabón artesanal de canela con propiedades antibacterianas, hidratantes y calmantes.",
+          "brand": { "@type": "Brand", "name": "Tajmeel Stefany" },
+          "category": "Jabones artesanales",
+          "url": "https://tajmeel-stefany.vercel.app/vcard1"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Product",
+          "name": "Jabón de Lavanda",
+          "image": "https://tajmeel-stefany.vercel.app/assets/vcard/lavanda1.webp",
+          "description": "Jabón artesanal de lavanda calmante y antiinflamatorio, ideal para baños relajantes y aromaterapia.",
+          "brand": { "@type": "Brand", "name": "Tajmeel Stefany" },
+          "category": "Jabones artesanales",
+          "url": "https://tajmeel-stefany.vercel.app/vcard1"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "Product",
+          "name": "Jabón de Rosa",
+          "image": "https://tajmeel-stefany.vercel.app/assets/vcard/Rosa1.webp",
+          "description": "Jabón artesanal de rosa hidratante, tónico y antioxidante, con fragancia delicada y duradera.",
+          "brand": { "@type": "Brand", "name": "Tajmeel Stefany" },
+          "category": "Jabones artesanales",
+          "url": "https://tajmeel-stefany.vercel.app/vcard1"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "Product",
+          "name": "Jabón de Vainilla",
+          "image": "https://tajmeel-stefany.vercel.app/assets/vcard/Vainilla1.webp",
+          "description": "Jabón artesanal de vainilla antioxidante, hidratante y relajante, con aroma cálido que reduce tensión.",
+          "brand": { "@type": "Brand", "name": "Tajmeel Stefany" },
+          "category": "Jabones artesanales",
+          "url": "https://tajmeel-stefany.vercel.app/vcard1"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -28,15 +104,14 @@
   </header>
 
   <main class="wrap">
-    <h2>Catálogo: Jabones Artesanales</h2>
+    <h2>Catálogo: Jabones Clásicos</h2>
     <div class="grid">
       <!-- JABÓN FLORAL -->
       <article class="card">
         <div class="slider" data-slider>
           <button class="prev">&#10094;</button>
-          <!-- MODIFICA ESTAS RUTAS PARA CAMBIAR LAS IMÁGENES -->
           <img src="/assets/vcard/floral1.webp" alt="Jabón Floral 1" class="active">
-          <img src="/assets/vcard/floral2.webp" alt="Jabón Floral 2" >
+          <img src="/assets/vcard/floral2.webp" alt="Jabón Floral 2">
           <img src="/assets/vcard/floral3.webp" alt="Jabón Floral 3">
           <img src="/assets/vcard/floral4.webp" alt="Jabón Floral 4">
           <button class="next">&#10095;</button>
@@ -44,10 +119,10 @@
         <div class="content">
           <h3>JABÓN FLORAL</h3>
           <ul>
-            <li><strong>Hidratación:</strong> Ayuda a mantener su elasticidad y suavidad natural</li>
-            <li><strong>Antioxidantes:</strong> Protegen la piel contra el envejecimiento.</li>
-            <li><strong>Regeneración celular:</strong> Estimula el colágeno y la elasticidad.</li>
-            <li><strong>Fragancia:</strong> Fresca y duradera que deja una sensación de bienestar y limpieza.</li>
+            <li><strong>Hidratación:</strong> Ayuda a mantener la elasticidad y suavidad natural</li>
+            <li><strong>Antioxidantes:</strong> Protegen la piel contra el envejecimiento</li>
+            <li><strong>Regeneración:</strong> Estimula colágeno y elasticidad</li>
+            <li><strong>Fragancia:</strong> Fresca y duradera, sensación de bienestar</li>
           </ul>
         </div>
       </article>
@@ -56,20 +131,19 @@
       <article class="card">
         <div class="slider" data-slider>
           <button class="prev">&#10094;</button>
-          <!-- MODIFICA ESTAS RUTAS PARA CAMBIAR LAS IMÁGENES -->
           <img src="/assets/vcard/canela1.webp" alt="Jabón Canela 1" class="active">
-          <img src="/assets/vcard/canela2.webp" alt="Jabón Canela 2" >
-          <img src="/assets/vcard/canela3.webp" alt="Jabón Canela 3" >
-          <img src="/assets/vcard/canela4.webp" alt="Jabón Canela 4" >
+          <img src="/assets/vcard/canela2.webp" alt="Jabón Canela 2">
+          <img src="/assets/vcard/canela3.webp" alt="Jabón Canela 3">
+          <img src="/assets/vcard/canela4.webp" alt="Jabón Canela 4">
           <button class="next">&#10095;</button>
         </div>
         <div class="content">
           <h3>JABÓN DE CANELA</h3>
           <ul>
-            <li><strong>Antibacteriano:</strong> Combate bacterias y desinfecta heridas.</li>
-            <li><strong>Hidratante:</strong> Nutre y suaviza la piel.</li>
-            <li><strong>Antioxidante:</strong> Protege del daño solar.</li>
-            <li><strong>Antiinflamatorio:</strong> Trata el acné y la dermatitis.</li>
+            <li><strong>Antibacteriano:</strong> Propiedades purificantes tradicionales</li>
+            <li><strong>Hidratante:</strong> Nutre y suaviza la piel</li>
+            <li><strong>Antioxidante:</strong> Protege del daño ambiental</li>
+            <li><strong>Calmante:</strong> Alivia irritaciones y rojeces</li>
           </ul>
         </div>
       </article>
@@ -78,78 +152,97 @@
       <article class="card">
         <div class="slider" data-slider>
           <button class="prev">&#10094;</button>
-          <!-- MODIFICA ESTAS RUTAS PARA CAMBIAR LAS IMÁGENES -->
           <img src="/assets/vcard/lavanda1.webp" alt="Jabón Lavanda 1" class="active">
-          <img src="/assets/vcard/lavanda2.webp" alt="Jabón Lavanda 2" >
-          <img src="/assets/vcard/lavanda3.webp" alt="Jabón Lavanda 3" >
-          <img src="/assets/vcard/lavanda4.webp" alt="Jabón Lavanda 4" >
+          <img src="/assets/vcard/lavanda2.webp" alt="Jabón Lavanda 2">
+          <img src="/assets/vcard/lavanda3.webp" alt="Jabón Lavanda 3">
+          <img src="/assets/vcard/lavanda4.webp" alt="Jabón Lavanda 4">
           <button class="next">&#10095;</button>
         </div>
         <div class="content">
           <h3>JABÓN DE LAVANDA</h3>
           <ul>
-            <li><strong>Antiinflamatorio:</strong> Alivia acné e irritaciones.</li>
-            <li><strong>Hidratación profunda:</strong> Mantiene la piel suave.</li>
-            <li><strong>Calmante:</strong> Ideal para baños relajantes.</li>
-            <li><strong>Aroma relajante:</strong> Usado en aromaterapia.</li>
+            <li><strong>Calmante:</strong> Alivia irritaciones y acné leve</li>
+            <li><strong>Hidratación profunda:</strong> Mantiene la piel suave</li>
+            <li><strong>Relajante:</strong> Ideal para baños nocturnos</li>
+            <li><strong>Aromaterapia:</strong> Aroma usado para reducir estrés</li>
           </ul>
         </div>
       </article>
 
-      <!-- JABÓN MARACUYÁ -->
+      <!-- JABÓN ROSA -->
       <article class="card">
         <div class="slider" data-slider>
           <button class="prev">&#10094;</button>
-          <!-- MODIFICA ESTAS RUTAS PARA CAMBIAR LAS IMÁGENES -->
-          <img src="/assets/vcard/maracuya1.webp" alt="Jabón Maracuyá 1" class="active">
-          <img src="/assets/vcard/maracuya2.webp" alt="Jabón Maracuyá 2" >
-          <img src="/assets/vcard/maracuya3.webp" alt="Jabón Maracuyá 3" >
-          <img src="/assets/vcard/maracuya4.webp" alt="Jabón Maracuyá 4" >
+          <img src="/assets/vcard/Rosa1.webp" alt="Jabón Rosa 1" class="active">
+          <img src="/assets/vcard/Rosa2.webp" alt="Jabón Rosa 2">
+          <img src="/assets/vcard/Rosa3.webp" alt="Jabón Rosa 3">
+          <img src="/assets/vcard/Rosa4.webp" alt="Jabón Rosa 4">
           <button class="next">&#10095;</button>
         </div>
         <div class="content">
-          <h3>JABÓN DE MARACUYÁ</h3>
+          <h3>JABÓN DE ROSA</h3>
           <ul>
-            <li><strong>Sensorial:</strong> Deja la piel luminosa y perfumada.</li>
-            <li><strong>Antioxidante:</strong> Protege contra el estrés ambiental.</li>
-            <li><strong>Calmante:</strong> Alivia dolores musculares.</li>
-            <li><strong>Relajante:</strong> Ayuda a conciliar el sueño.</li>
+            <li><strong>Hidratante:</strong> Aporta suavidad y elasticidad</li>
+            <li><strong>Tónico:</strong> Equilibra el pH de la piel</li>
+            <li><strong>Antioxidante:</strong> Rico en vitamina C natural</li>
+            <li><strong>Fragancia:</strong> Delicada y femenina, duradera</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- JABÓN VAINILLA -->
+      <article class="card">
+        <div class="slider" data-slider>
+          <button class="prev">&#10094;</button>
+          <img src="/assets/vcard/Vainilla1.webp" alt="Jabón Vainilla 1" class="active">
+          <img src="/assets/vcard/Vainilla2.webp" alt="Jabón Vainilla 2">
+          <img src="/assets/vcard/Vainilla3.webp" alt="Jabón Vainilla 3">
+          <img src="/assets/vcard/Vainilla4.webp" alt="Jabón Vainilla 4">
+          <button class="next">&#10095;</button>
+        </div>
+        <div class="content">
+          <h3>JABÓN DE VAINILLA</h3>
+          <ul>
+            <li><strong>Antioxidante:</strong> Protege contra radicales libres</li>
+            <li><strong>Hidratante:</strong> Nutre pieles secas y sensibles</li>
+            <li><strong>Relajante:</strong> Aroma cálido que reduce tensión</li>
+            <li><strong>Suavizante:</strong> Deja la piel sedosa al tacto</li>
           </ul>
         </div>
       </article>
     </div>
 
     <!-- Menú numérico -->
-    <nav class="pagination">
-      
-      <a href="/vcard2.html" class="active">2</a>
-     <!-- <a href="/vcard1.html" class="active">1</a>
-      <a href="#" class="active">3</a>
-      <a href="#" class="active">4</a> -->
+    <nav class="pagination" aria-label="Paginación catálogo">
+      <a href="/vcard1" class="active" aria-current="page">1</a>
+      <a href="/vcard2">2</a>
+      <a href="/vcard3">3</a>
+      <a href="/vcard4">4</a>
+      <a href="/vcard5">5</a>
     </nav>
   </main>
 
- <footer class="bg-black text-center py-5">
-  <div class="container px-5">
-    <div class="text-white-50 small">
-      <div class="mb-2">&copy; Pucusoft 2025.</div>
+  <footer class="bg-black text-center py-5">
+    <div class="container px-5">
+      <div class="text-white-50 small">
+        <div class="mb-2">&copy; Pucusoft 2025.</div>
 
-      <div class="social-icons mb-3">
-        <a href="https://www.facebook.com/tajmeelstefany" target="_blank" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/stepha7554" target="_blank" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://wa.me/593964039291" target="_blank" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        <a href="https://www.tiktok.com/@stepha7554" target="_blank" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="https://t.me/StephaniaChehin" target="_blank" class="social-link" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+        <div class="social-icons mb-3">
+          <a href="https://www.facebook.com/tajmeelstefany" target="_blank" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/stepha7554" target="_blank" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/593964039291" target="_blank" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.tiktok.com/@stepha7554" target="_blank" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://t.me/StephaniaChehin" target="_blank" class="social-link" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+        </div>
+
+        <span>Derechos Reservados.</span>
+        <span class="mx-1">&middot;</span>
+        <a href="https://pucusoft.netlify.app/">
+          <img class="app-badge" src="assets/img/LogoPucusoft.webp" alt="logo pucusoft" />
+        </a>
       </div>
-
-      <span>Derechos Reservados.</span>
-      <span class="mx-1">&middot;</span>
-      <a href="https://pucusoft.netlify.app/">
-        <img class="app-badge" src="assets/img/LogoPucusoft.webp" alt="logo pucusoft" />
-      </a>
     </div>
-  </div>
-</footer>
+  </footer>
 
   <script src="/js/vcard.js"></script>
 </body>
