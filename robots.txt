@@ -1,0 +1,15 @@
+# robots.txt — Tajmeel Stefany
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://tajmeel-stefany.vercel.app/sitemap.xml
+
+# No indexar archivos internos
+Disallow: /css/
+Disallow: /js/
+Disallow: /assets/
+Disallow: /*.json$
+Disallow: /*.webp$
+Disallow: /*.webm$
+Disallow: /*.mp4$

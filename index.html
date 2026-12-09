@@ -36,6 +36,53 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link href="css/base.css" rel="stylesheet"/>
   <link href="css/pages/home.css" rel="stylesheet"/>
+  <!-- Datos estructurados (JSON-LD): identidad del negocio para Google -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://tajmeel-stefany.vercel.app/#organizacion",
+            "name": "Tajmeel Stefany",
+            "url": "https://tajmeel-stefany.vercel.app/",
+            "logo": {
+            "@type": "ImageObject",
+            "url": "https://tajmeel-stefany.vercel.app/assets/img/isologo.png",
+            "width": 2880,
+            "height": 1245
+            },
+            "description": "Jabones artesanales y velas arom�ticas elaborados con ingredientes naturales en Ecuador.",
+            "slogan": "Aromas que abrazan, jabones que acarician.",
+            "areaServed": { "@type": "Country", "name": "Ecuador" },
+            "knowsLanguage": "es-EC",
+            "sameAs": [
+            "https://www.instagram.com/stepha7554",
+            "https://www.facebook.com/tajmeelstefany"
+            ],
+            "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "telephone": "+593964039291",
+                "areaServed": "EC",
+                "availableLanguage": [
+                "es"
+                ]
+            }
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://tajmeel-stefany.vercel.app/#website",
+            "url": "https://tajmeel-stefany.vercel.app/",
+            "name": "Tajmeel Stefany",
+            "inLanguage": "es-EC",
+            "publisher": { "@id": "https://tajmeel-stefany.vercel.app/#organizacion" }
+        }
+        ]
+    }
+    </script>
 </head>
 
     <body id="page-top">
