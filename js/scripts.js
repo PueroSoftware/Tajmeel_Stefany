@@ -39,16 +39,17 @@ function poblarCarruselAromas() {
   if (!track) return;
 
   // 25 aromas reales de la BD (tabla aroma, PK id_aroma)
+  // NOMBRES DE ARCHIVO EXACTOS en assets/vcard/ (case-sensitive en Linux)
   const aromas = [
     // Clásicos (vcard1)
     { slug: 'floral',      nombre: 'Floral',      vcard: 'vcard1' },
     { slug: 'canela',      nombre: 'Canela',      vcard: 'vcard1' },
     { slug: 'lavanda',     nombre: 'Lavanda',     vcard: 'vcard1' },
-    { slug: 'rosa',        nombre: 'Rosa',        vcard: 'vcard1' },
-    { slug: 'vainilla',    nombre: 'Vainilla',    vcard: 'vcard1' },
+    { slug: 'Rosa',        nombre: 'Rosa',        vcard: 'vcard1' },
+    { slug: 'Vainilla',    nombre: 'Vainilla',    vcard: 'vcard1' },
     // Frutales (vcard2)
     { slug: 'maracuya',    nombre: 'Maracuyá',    vcard: 'vcard2' },
-    { slug: 'limon',       nombre: 'Limón',       vcard: 'vcard2' },
+    { slug: 'Limon',       nombre: 'Limón',       vcard: 'vcard2' },
     { slug: 'naranja',     nombre: 'Naranja',     vcard: 'vcard2' },
     { slug: 'manzana',     nombre: 'Manzana',     vcard: 'vcard2' },
     { slug: 'cereza',      nombre: 'Cereza',      vcard: 'vcard2' },
@@ -61,15 +62,15 @@ function poblarCarruselAromas() {
     // Cereales y Tierra (vcard4)
     { slug: 'arroz',       nombre: 'Arroz',       vcard: 'vcard4' },
     { slug: 'avena',       nombre: 'Avena',       vcard: 'vcard4' },
-    { slug: 'coco',        nombre: 'Coco',        vcard: 'vcard4' },
+    { slug: 'Coco',        nombre: 'Coco',        vcard: 'vcard4' },
     { slug: 'carbon',      nombre: 'Carbón Activo', vcard: 'vcard4' },
     { slug: 'lumbre',      nombre: 'Lumbre',      vcard: 'vcard4' },
     // Tipo Perfume (vcard5)
     { slug: 'invictus',    nombre: 'Invictus',    vcard: 'vcard5' },
-    { slug: 'jockeyclub',  nombre: 'Jockey Club', vcard: 'vcard5' },
-    { slug: 'kaiakaero',   nombre: 'Kaiak Aero',  vcard: 'vcard5' },
-    { slug: 'kaiakcitrus', nombre: 'Kaiak Citrus', vcard: 'vcard5' },
-    { slug: 'dolcegabbana', nombre: 'D&G',        vcard: 'vcard5' },
+    { slug: 'jc',          nombre: 'Jockey Club', vcard: 'vcard5' },
+    { slug: 'KaiakAero',   nombre: 'Kaiak Aero',  vcard: 'vcard5' },
+    { slug: 'KaiakCitrus', nombre: 'Kaiak Citrus', vcard: 'vcard5' },
+    { slug: 'dyg',         nombre: 'D&G',         vcard: 'vcard5' },
   ];
 
   let html = '';
