@@ -209,7 +209,7 @@ Para reportar bugs o solicitar features, abre un issue en GitHub.
 ## 👨‍💻 Desarrollador
 
 **Pucusoft**
-- 🌐 Web: https://pucusoft.netlify.app/
+- 🌐 Web: https://pucusoft.pages.dev/
 - 💻 GitHub: https://github.com/PueroSoftware
 
 ---
