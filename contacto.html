@@ -15,6 +15,7 @@
   
   <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet"/>
@@ -37,7 +38,7 @@
       <!-- Mensaje de éxito (se muestra con JavaScript) -->
       <div id="successMessage" class="alert alert-success d-none" role="alert">
         <i class="bi bi-check-circle-fill me-2"></i>
-        ¡Gracias! Tu mensaje fue enviado correctamente. Te contactaremos pronto.
+        Se abrió la conversación. Confirma el envío en WhatsApp o Telegram.
       </div>
 
       <!-- Mensaje de error (se muestra con JavaScript) -->
@@ -46,27 +47,7 @@
         <span id="errorText"></span>
       </div>
 
-      <!-- 
-        NETLIFY FORMS: 
-        - Agregar atributo: data-netlify="true"
-        - Agregar campo oculto: name="form-name"
-        - El action puede estar vacío o apuntar a una página de éxito
-      -->
-      <form 
-        name="contacto" 
-        method="POST" 
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-        action="/gracias.html"
-        onsubmit="return validateForm()">
-        
-        <!-- Campo oculto requerido por Netlify -->
-        <input type="hidden" name="form-name" value="contacto">
-        
-        <!-- Honeypot anti-spam (campo oculto) -->
-        <p class="d-none">
-          <label>No llenes esto si eres humano: <input name="bot-field" /></label>
-        </p>
+      <form id="contactForm" onsubmit="return false">
 
         <div class="mb-3">
           <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
@@ -110,8 +91,11 @@
         </div>
 
         <div class="d-grid gap-2 d-md-flex justify-content-md-between">
-          <button type="submit" class="btn btn-primary">
-            <i class="bi bi-send-fill me-2"></i>Enviar Mensaje
+          <button type="button" class="btn btn-whatsapp" onclick="enviarA('whatsapp')">
+            <i class="bi bi-whatsapp me-2"></i>Enviar por WhatsApp
+          </button>
+          <button type="button" class="btn btn-primary" onclick="enviarA('telegram')">
+            <i class="bi bi-telegram me-2"></i>Enviar por Telegram
           </button>
           <button type="reset" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-counterclockwise me-2"></i>Limpiar
@@ -120,6 +104,31 @@
       </form>
     </div>
   </main>
+
+  <footer class="bg-black text-center py-2" role="contentinfo">
+    <div class="container px-5">
+      <div class="text-white-50 small">
+        <div class="d-flex align-items-center justify-content-center gap-2 mb-2 flex-wrap">
+          <span>&copy; Pucusoft 2025.</span>
+          <a href="https://pucusoft.pages.dev/" class="text-white-50" target="_blank" rel="noopener">
+            <img class="footer-logo" src="assets/img/LogoPucusoft.webp" alt="Pucusoft - Desarrollo web" loading="lazy">
+          </a>
+        </div>
+
+        <div class="social-icons mb-2">
+          <a href="https://www.facebook.com/tajmeelstefany" target="_blank" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/stepha7554" target="_blank" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/593964039291" target="_blank" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.tiktok.com/@stepha7554" target="_blank" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://t.me/StephaniaChehin" target="_blank" class="social-link" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+          <a href="#" class="social-link" aria-label="Parte fabril (producción)" title="Área de producción"><i class="bi bi-building"></i></a>
+        </div>
+
+        <span>Derechos Reservados.</span>
+        <span class="mx-1">&middot;</span>
+      </div>
+    </div>
+  </footer>
 
   <!-- Script de validación -->
   <script>
@@ -148,16 +157,29 @@
         return false;
       }
 
-      return true; // Permitir envío
+      return true;
     }
 
-    // Detectar si viene de envío exitoso (parámetro en URL)
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('success') === 'true') {
+    function enviarA(destino) {
+      if (!validateForm()) return;
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      const texto =
+        'Hola, soy ' + nombre + ' (' + email + ').' +
+        (telefono ? ' Teléfono: ' + telefono + '.' : '') +
+        '\n\n' + mensaje;
+
+      const url = destino === 'whatsapp'
+        ? 'https://wa.me/593964039291?text=' + encodeURIComponent(texto)
+        : 'https://t.me/StephaniaChehin?text=' + encodeURIComponent(texto);
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+
       document.getElementById('successMessage').classList.remove('d-none');
-      // Limpiar el formulario
-      document.querySelector('form').reset();
-      // Scroll al mensaje de éxito
       document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
     }
   </script>

@@ -14,10 +14,13 @@ Sitio web profesional para venta de jabones artesanales y velas aromáticas con 
 
 ## 🚀 Tecnologías
 
-- **Frontend:** HTML5, CSS3, Bootstrap 5.2.3, JavaScript ES6+
-- **Hosting:** Vercel (estático)
-- **Formularios:** Netlify Forms (vía `data-netlify`)
-- **Íconos:** Font Awesome 6.5.0 + Bootstrap Icons 1.11.1
+- **Frontend:** HTML5, CSS3 modular (`css/base.css` + `css/pages/*`), JavaScript vanilla ES6+
+- **Sin framework:** Bootstrap JS y Bootstrap CSS eliminados; solo se usa **Bootstrap Icons 1.11.1** para iconografía
+- **Íconos:** Font Awesome 6.5.0 + Bootstrap Icons 1.11.1 (CDN)
+- **Tipografía:** Google Fonts Mulish + Cormorant Garamond
+- **Multimedia:** imágenes WebP y videos WebM
+- **Hosting:** Vercel (estático, `cleanUrls`, caché inmutable en `/assets`)
+- **Formularios:** sin backend; el formulario de `contacto.html` valida y abre WhatsApp/Telegram del cliente con el mensaje pre-redactado
 
 ---
 
@@ -63,11 +66,13 @@ Vercel sirve archivos estáticos automáticamente:
 
 ### Formulario de contacto
 
-El formulario usa `data-netlify="true"` en `Contacto.html`. Para que funcione:
-- **En Netlify:** funciona nativamente
-- **En Vercel:** requiere un endpoint externo (ej. Formspree, GetForm, o tu propio API)
+El formulario de `contacto.html` **no usa Netlify Forms ni servicios externos**. El visitante rellena los campos y elige cómo contactar:
 
-**Alternativa actual:** botón de WhatsApp funcional en todas las páginas.
+- **WhatsApp:** botón "Enviar por WhatsApp" → abre `wa.me/593964039291` con el mensaje ya escrito.
+- **Telegram:** botón "Enviar por Telegram" → abre `t.me/StephaniaChehin` con el mismo mensaje.
+- **Botón flotante** de WhatsApp disponible en todas las páginas como alternativa.
+
+No hay servidor, API keys ni variables de entorno. El JavaScript valida y compone el texto; el usuario confirma el envío en su app.
 
 ---
 

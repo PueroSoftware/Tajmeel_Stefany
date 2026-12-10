@@ -101,7 +101,7 @@
           <li class="nav-item"><a class="nav-link me-lg-3" href="/about">Nosotros</a></li>
           <li class="nav-item"><a class="nav-link me-lg-3" href="/vcard1">Jabones</a></li>
           <li class="nav-item"><a class="nav-link me-lg-3" href="/galeria">Galería</a></li>
-          <li class="nav-item"><a class="nav-link me-lg-3" href="https://wa.me/593964039291?text=Hola,%20quiero%20información%20sobre%20sus%20productos" target="_blank">Tienda</a></li>
+          <li class="nav-item"><a class="nav-link me-lg-3" href="#" aria-label="Tienda (próximamente)">Tienda</a></li>
         </ul>
       </div>
     </div>
@@ -253,18 +253,16 @@
   </section>
 
   <!-- ===================================================================
-       APP BADGES - MANTENIDA (fondo oscuro para contraste texto blanco)
+       BRAND LOGO FLOTANTE - Identidad de marca con animación sutil
        =================================================================== -->
-  <section class="contenido bg-dark" id="download" aria-labelledby="app-title" style="background-color: var(--color-dark) !important;">
+  <section class="bg-dark" id="brand-identity" aria-labelledby="brand-title" style="background-color: var(--color-dark) !important;">
     <div class="container px-5">
-      <h2 id="app-title" class="text-center text-white font-alt mb-4" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">Pronto nuestras apps</h2>
-      <div class="d-flex flex-column flex-lg-row align-items-center justify-content-center gap-3">
-        <a href="#" aria-label="Descargar en Google Play" class="btn btn-outline-light">
-          <img class="app-badge" src="assets/img/google-play-badge.svg" alt="Google Play" width="150" height="50" loading="lazy">
-        </a>
-        <a href="#" aria-label="Descargar en App Store" class="btn btn-outline-light">
-          <img class="app-badge" src="assets/img/app-store-badge.svg" alt="App Store" width="150" height="50" loading="lazy">
-        </a>
+      <div class="text-center py-5">
+        <div class="brand-logo-wrapper" aria-hidden="true">
+          <img src="assets/img/isologo.webp" alt="Tajmeel Stefany - Jabones Naturales & Velas Aromáticas" class="brand-logo-float" width="180" height="180" loading="lazy">
+        </div>
+        <h2 id="brand-title" class="text-white font-alt mt-4 mb-2" style="font-size: clamp(1.5rem, 3vw, 2.25rem);">Tajmeel Stefany</h2>
+        <p class="text-white-50 lead" style="max-width: 600px; margin: 0 auto;">Aromas que abrazan, jabones que acarician.</p>
       </div>
     </div>
   </section>
@@ -293,9 +291,11 @@
     <div class="container px-5">
       <div class="text-white-50 small">
         <div class="d-flex align-items-center justify-content-center gap-2 mb-2 flex-wrap">
-          <img class="footer-logo" src="assets/img/LogoPucusoft.webp" alt="Pucusoft" style="height: 1.5rem;" loading="lazy">
+          
           <span>&copy; Pucusoft 2025.</span>
-          <img class="footer-logo" src="assets/img/LogoPucusoft.webp" alt="Pucusoft" style="height: 1.5rem;" loading="lazy">
+          <a href="https://pucusoft.pages.dev/" class="text-white-50" target="_blank" rel="noopener">
+          <img class="footer-logo" src="assets/img/LogoPucusoft.webp" alt="Pucusoft - Desarrollo web" loading="lazy">
+        </a>
         </div>
 
         <div class="social-icons mb-2">
@@ -309,9 +309,9 @@
 
         <span>Derechos Reservados.</span>
         <span class="mx-1">&middot;</span>
-        <a href="https://pucusoft.pages.dev/" class="text-white-50" target="_blank" rel="noopener">
+      <!--  <a href="https://pucusoft.pages.dev/" class="text-white-50" target="_blank" rel="noopener">
           <img class="footer-logo" src="assets/img/LogoPucusoft.webp" alt="Pucusoft - Desarrollo web" loading="lazy">
-        </a>
+        </a> -->
       </div>
     </div>
   </footer>
@@ -319,50 +319,9 @@
   <!-- Core theme JS -->
   <script src="js/scripts.js"></script>
   <script src="js/animation_home.js"></script>
-
-  <!-- ===================================================================
-       CONTACTO FLOTANTE (WhatsApp + Modal) - MANTENIDO
-       =================================================================== -->
-  <div class="contact-bubble" id="contactBubble" aria-label="Abrir opciones de contacto" role="button" tabindex="0">
-    <i class="bi bi-chat-dots-fill"></i>
-  </div>
-
-  <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-    <div class="contact-modal-content">
-      <button class="close-modal" id="closeModal" aria-label="Cerrar modal de contacto">
-        <i class="bi bi-x-lg"></i>
-      </button>
-      <h3 id="contactModalTitle" class="mb-4">¡Contáctanos!</h3>
-      <div class="contact-options">
-        <a href="https://wa.me/593964039291?text=Hola,%20me%20interesa%20información%20sobre%20sus%20productos"
-           class="contact-option whatsapp-option" target="_blank">
-          <i class="bi bi-whatsapp"></i>
-          <span>WhatsApp</span>
-        </a>
-        <a href="https://t.me/@StephaniaChehin"
-           class="contact-option telegram-option" target="_blank">
-          <i class="bi bi-telegram"></i>
-          <span>Telegram</span>
-        </a>
-      </div>
-    </div>
-  </div>
+  <script src="js/contact-bubble.js"></script>
 
   <script>
-    // Funcionalidad del modal contacto
-    const bubble = document.getElementById('contactBubble');
-    const modal = document.getElementById('contactModal');
-    const closeBtn = document.getElementById('closeModal');
-
-    function openModal() { modal.classList.add('show'); document.body.style.overflow = 'hidden'; }
-    function closeModal() { modal.classList.remove('show'); document.body.style.overflow = ''; }
-
-    bubble.addEventListener('click', openModal);
-    bubble.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); } });
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
-
     // Navbar: fondo sólido al hacer scroll
     const navbar = document.getElementById('mainNav');
     window.addEventListener('scroll', () => {

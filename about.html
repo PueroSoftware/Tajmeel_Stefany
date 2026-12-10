@@ -37,12 +37,12 @@
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Abrir menú">
                     <i class="bi-list"></i>
                 </button>
-                <a href="/" target="_self" class="align-content-lg-around"><img src="assets/img/isologo.webp" alt="Logo Principal" id="Logo"/></a>
+                <a href="/" target="_self" aria-label="Tajmeel Stefany - Inicio"><img src="assets/img/isologo.webp" alt="Logo Principal" id="Logo" width="140" height="115"/></a>
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
                         <li class="nav-item"><a class="nav-link me-lg-3" href="/vcard1">Beneficios</a></li>
                         <li class="nav-item"><a class="nav-link me-lg-3" href="/galeria">Galería de Productos </a></li>
-                        <li class="nav-item"><a class="nav-link me-lg-3" href="https://wa.me/593964039291?text=Hola,%20quiero%20información%20sobre%20sus%20productos" target="_blank">Tienda</a></li>
+                        <li class="nav-item"><a class="nav-link me-lg-3" href="#" aria-label="Tienda (próximamente)">Tienda</a></li>
                         <li class="nav-item"><a class="nav-link me-lg-3" href="/contacto">Contacto</a></li>
 
                     </ul>
@@ -52,24 +52,18 @@
         <!-- Mashead header-->
         <header class="masthead">
             <div class="container px-5">
-                <div class="row gx-5 align-justify-left">
+                <div class="row gx-5 align-items-center">
                     <div class="col-lg-6">
-                        <!-- Mashead text and app badges-->
+                        <!-- Mashead text -->
                         <div class="mb-5 mb-lg-0 text-center text-lg-start">
-                            <h1 class="container text-center">Nosotros.</h1>
-                            <p class="lead font-awesomes"> 
-                            </p>
-
-                            </div>
+                            <h1 class="display-2 font-alt text-primary">Nosotros</h1>
+                            <p class="lead text-muted mt-3">Creamos jabones artesanales y velas aromáticas con ingredientes 100% naturales y amor por los detalles.</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <!-- Masthead device mockup feature-->
-                        <div class="masthead-device-mockup">
-                           
-                            <div class="device-wrapper">
-                                
-                            </div>
+                        <!-- Imagen decorativa -->
+                        <div class="text-center">
+                            <img src="assets/img/isologo.webp" alt="Tajmeel Stefany - Jabones Naturales" class="img-fluid" style="max-width: 300px; height: auto;" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -114,35 +108,32 @@
 </aside> 
         <!-- App features section-->
              <!-- Footer-->
-      <footer class="bg-black text-center py-3">
-    <div class="container px-5">
-      <div class="text-white-50 small">
-        <div class="mb-2">&copy; Pucusoft 2025.</div>
+      <footer class="bg-black text-center py-2" role="contentinfo">
+        <div class="container px-5">
+          <div class="text-white-50 small">
+            <div class="d-flex align-items-center justify-content-center gap-2 mb-2 flex-wrap">
+              <span>&copy; Pucusoft 2025.</span>
+              <a href="https://pucusoft.pages.dev/" class="text-white-50" target="_blank" rel="noopener">
+                <img class="footer-logo" src="assets/img/LogoPucusoft.webp" alt="Pucusoft - Desarrollo web" loading="lazy">
+              </a>
+            </div>
 
-        <div class="social-icons mb-2">
-          <a href="https://www.facebook.com/tajmeelstefany" target="_blank" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/stepha7554" target="_blank" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://wa.me/593964039291" target="_blank" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-          <a href="https://www.tiktok.com/@stepha7554" target="_blank" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-          <a href="https://t.me/StephaniaChehin" target="_blank" class="social-link" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-          <a href="#" class="social-link" aria-label="Parte fabril (producción)" title="Área de producción"><i class="bi bi-building"></i></a>
+            <div class="social-icons mb-2">
+              <a href="https://www.facebook.com/tajmeelstefany" target="_blank" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/stepha7554" target="_blank" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/593964039291" target="_blank" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="https://www.tiktok.com/@stepha7554" target="_blank" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+              <a href="https://t.me/StephaniaChehin" target="_blank" class="social-link" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+              <a href="#" class="social-link" aria-label="Parte fabril (producción)" title="Área de producción"><i class="bi bi-building"></i></a>
+            </div>
+
+            <span>Derechos Reservados.</span>
+            <span class="mx-1">&middot;</span>
+          </div>
         </div>
-
-        <span>Derechos Reservados.</span>
-        <span class="mx-1">&middot;</span>
-        <a href="https://pucusoft.netlify.app/">
-          <img class="app-badge" src="assets/img/LogoPucusoft.webp" alt="logo pucusoft" style="height: 2rem;" />
-        </a>
-      </div>
-    </div>
-  </footer>
-        <!-- Feedback Modal-->
-        <!-- Core theme JS-->
+      </footer>
+        <!-- Core theme JS -->
         <script src="js/scripts.js"></script>
-        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
-        <!-- * *                               SB Forms JS                               * *-->
-        <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->
-        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
-        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+        <script src="js/contact-bubble.js"></script>
     </body>
 </html>

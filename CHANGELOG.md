@@ -7,6 +7,41 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [1.2.0] - 2026-12-10
+
+### ✨ Agregado
+- Formulario de contacto simplificado: valida en el navegador y abre conversación directa en WhatsApp o Telegram del cliente (sin backend, sin servicios terceros).
+- Botón "Enviar por WhatsApp" y "Enviar por Telegram" en `contacto.html` con el mensaje pre-redactado.
+- Estilo `.btn-whatsapp` verde en `css/pages/contacto.css`.
+- Footer unificado en las 9 páginas del sitio (logo de Pucusoft enlazado, `role="contentinfo"` e iconos sociales).
+- Footer nuevo en `contacto.html` y `gracias.html` (antes no lo tenían).
+- Font Awesome 6.5.0 añadido a `contacto.html` y `gracias.html` para los iconos del footer.
+
+### 🔄 Cambiado
+- Rediseño visual "Shikō Beauty": paleta con acento terracota y hero editorial.
+- Galería de productos con estilo editorial Shikō.
+- 25 aromas reorganizados en 5 páginas vcard (5 por página).
+- Imágenes convertidas a WebP y videos a WebM; hero optimizado (172 KB en total).
+- CSS modular `base.css` + `css/pages/*` (272 KB → 41 KB, -85%).
+- Bootstrap JS eliminado (~80 KB) en favor de JavaScript vanilla; solo queda Bootstrap Icons 1.11.1.
+
+### 🐛 Corregido
+- SEO/a11y: enlaces limpios, `og:`/`twitter:` en `gracias.html`, `h1` en galería y `aria-label` en sliders.
+- Sliders: slugs sensibles a mayúsculas y `.slider-img-large` movido de `<a>` a `<img>`.
+- Contenido: `aroma.descripcion` (25 filas) y claims médicos sustituidos por cosméticos.
+- Logo del footer dimensionado con la clase `.footer-logo`.
+- `display-1` reducido de 5rem a 3.5rem y eliminado el `aside` desfasado.
+
+### 🗑️ Eliminado
+- `netlify.toml` y `NETLIFY_DEPLOY.md`: migración total a Vercel.
+- Atributos de Netlify Forms en `contacto.html` (`data-netlify`, `form-name`, `netlify-honeypot`).
+
+### 📝 Documentación
+- `README.md`: stack tecnológico real y nuevo flujo del formulario (WhatsApp/Telegram directos).
+- `BITACORA.md`: bitácora de desarrollo de los días 9 y 10 de diciembre.
+
+---
+
 ## [1.1.0] - 2026-12-08
 
 ### 🗑️ Eliminado
