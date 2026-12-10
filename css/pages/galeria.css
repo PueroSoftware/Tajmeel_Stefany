@@ -1,216 +1,183 @@
 /* ==========================================================================
-   GALERIA.CSS — Estilos específicos de /galeria
-   Carga DESPUÉS de base.css — solo sobrescribe/extiende lo necesario
+   GALERIA.CSS — Estilo editorial Shikō para /galeria
+   Carga DESPUÉS de base.css — sobrescribe/extiende solo lo necesario
    ========================================================================== */
 
-/* ── Layout galería (contenedor más ancho) ─── */
-.wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+/* ────────────────────────────────────────────────────────────────────────
+   HERO GALERÍA (reutiliza .masthead de base.css, solo ajustes menores)
+   ──────────────────────────────────────────────────────────────────────── */
+.masthead {
+  min-height: 60vh;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-6);
+}
+@media (max-width: 768px) {
+  .masthead { min-height: 50vh; padding-top: var(--space-6); }
 }
 
-header .logo {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 0;
+/* ────────────────────────────────────────────────────────────────────────
+   SECCIONES FAMILIA: layout asimétrico editorial
+   ──────────────────────────────────────────────────────────────────────── */
+.family-section {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
 }
-header .logo h1 {
-  margin: 0;
-  flex: 1;
-  text-align: center;
-}
+/* base.css ya pone border-top en section + section */
 
-#logovcard { height: 80px; width: auto; }
-#logofooter { height: 120px; width: auto; }
-
-header h1 {
-  margin: 0;
-  font-size: clamp(1.25rem, 1.2rem + 1.2vw, 2rem);
-  font-weight: 700;
-}
-
-.wrap > h2,
-.content-grid .section-title {
-  text-align: center;
-  margin: 1.25rem 0;
-}
-
-/* ── Grid de sliders (uno debajo del otro, centrados) ─── */
-.content-grid {
+/* Grid asimétrico: imagen 60% + texto 40%, alternando lados */
+.family-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: var(--space-6);
   align-items: center;
-  justify-items: center;
+}
+@media (min-width: 992px) {
+  .family-grid {
+    grid-template-columns: 60% 40%;
+    gap: var(--space-7);
+  }
 }
 
-.gallery,
-.gallery-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Slider full-bleed (rompe el contenedor) */
-.gallery-item {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-top: 32px;
-  margin-bottom: 32px;
-}
-
-/* ── Slider wrapper galería (distinto al home) ─── */
-.slider-wrapper {
-  width: 100%;
-  max-width: 100%;
-  height: 320px;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  background: #fff;
+/* Imagen full-bleed dentro de la columna */
+.family-image {
   position: relative;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
-
-@media (min-width: 1200px) { .slider-wrapper { height: 360px; } }
-@media (max-width: 576px) { .slider-wrapper { height: 220px; max-width: 100%; } }
-
-/* Track: fila continua, sin gap (lo maneja JS) */
-.slider-track {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: stretch;
+.family-image img {
+  width: 100%;
   height: 100%;
-  will-change: scroll-position;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-/* Imágenes: alto 100%, ancho natural */
-.slider-img-large {
-  height: 100%;
-  width: auto;
-  flex: 0 0 auto;
   object-fit: cover;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: translateZ(0);
+  transition: transform var(--transition-base) ease;
+}
+.family-image:hover img {
+  transform: scale(1.02);
 }
 
-/* ── Slider B ajustes ─── */
-#galeria_slider_b .slider-track {
-  gap: 8px;
-  padding: 0 10px;
-  align-items: center;
+/* Contenido textual: columna estrecha para legibilidad */
+.family-content {
+  max-width: 45ch;
+  margin: 0 auto;
+  padding: var(--space-2) 0;
 }
-#galeria_slider_b .slider-img-large {
-  width: auto;
-  height: 100%;
-  object-fit: contain;
+.family-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent); /* terracota */
+  margin-bottom: var(--space-3);
+}
+.family-content .section-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  margin-bottom: var(--space-4);
+  color: var(--color-dark);
+}
+.family-content .lead {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--color-text-soft);
+  margin-bottom: var(--space-5);
 }
 
-/* ── Fade edges (gradientes laterales) ─── */
-.slider-wrapper::before,
-.slider-wrapper::after {
+/* Lista de aromas: limpia, sin bullets */
+.family-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 576px) {
+  .family-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.family-list li {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  padding-left: var(--space-4);
+  position: relative;
+}
+.family-list li::before {
   content: "";
   position: absolute;
-  top: 0;
-  width: 40px;
-  height: 100%;
-  pointer-events: none;
-}
-.slider-wrapper::before {
   left: 0;
-  background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0));
-}
-.slider-wrapper::after {
-  right: 0;
-  background: linear-gradient(to left, rgba(255,255,255,0.9), rgba(255,255,255,0));
-}
-/* Desactivar en slider B */
-#galeria_slider_b.slider-wrapper::before,
-#galeria_slider_b.slider-wrapper::after { content: none; }
-
-/* ── Dots paginación (sobrescribe base.css) ─── */
-.slider-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  gap: 8px;
-  margin-top: 10px;
-}
-.slider-dots button {
-  width: 10px; height: 10px;
-  border-radius: 50%; border: none;
-  background: rgba(0,0,0,0.25); padding: 0;
-  transition: transform .2s ease, background-color .2s ease;
-}
-.slider-dots button.active {
-  background: var(--color-primary);
-  transform: scale(1.15);
-}
-
-/* ── Footer galería (negro forzado) ─── */
-footer {
-  margin-top: 3rem;
-  padding: 1rem 0;
-  color: var(--color-white);
-  /* background: var(--color-dark) viene de base.css */
-}
-
-.footer-content {
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: 0.75rem; text-align: center;
-}
-
-.footer-social {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-}
-.footer-social a {
-  display: inline-flex; width: 36px; height: 36px;
-  align-items: center; justify-content: center;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: rgba(0,0,0,0.06);
+  background: var(--color-accent); /* terracota */
+}
+.family-list strong {
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+/* Botón familia: secundario, discreto */
+.btn-family {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+.btn-family:hover {
+  background: var(--color-primary);
   color: var(--color-white);
-  text-decoration: none;
-  transition: transform .2s ease, background-color .2s ease;
+  transform: translateY(-2px);
 }
-.footer-social a:hover { transform: translateY(-2px); background: rgba(255,255,255,0.15); }
-.footer-social svg { width: 18px; height: 18px; display: block; }
 
-/* Compatibilidad social-icons (Font Awesome) */
-.social-icons { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.social-link {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px; border-radius: 50%;
-  background: rgba(255,255,255,0.08); color: var(--color-white);
-  text-decoration: none;
-  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+/* ────────────────────────────────────────────────────────────────────────
+   FOOTER: heredado de base.css, solo ajustes específicos galería
+   ──────────────────────────────────────────────────────────────────────── */
+footer {
+  margin-top: 0; /* base.css ya maneja spacing */
 }
-.social-link:hover { transform: translateY(-2px); background: rgba(255,255,255,0.18); }
-.social-link i,
-.footer-social i,
-.fab, .fa, .fa-brands { color: inherit; font-size: 18px; line-height: 1; }
+.footer-logo {
+  height: 2.5rem;
+  width: auto;
+  max-width: 120px;
+}
 
-@media (max-width: 576px) { #logovcard { height: 64px; } }
+/* ────────────────────────────────────────────────────────────────────────
+   RESPONSIVE: ajustes finos
+   ──────────────────────────────────────────────────────────────────────── */
+@media (max-width: 991.98px) {
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
+  .family-image {
+    aspect-ratio: 16 / 10;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .family-content {
+    text-align: center;
+    max-width: 100%;
+  }
+  .family-list {
+    grid-template-columns: 1fr;
+  }
+}
 
-/* ── Paginación (sobrescribe base.css) ─── */
-.pagination {
-  margin-top: 2rem;
-  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-}
-.pagination a {
-  text-decoration: none; padding: 0.4rem 0.75rem;
-  border-radius: 0.5rem;
-  background: rgba(0,0,0,0.05); color: inherit;
-}
-.pagination a.active {
-  background: rgba(70,90,86,0.15);
+@media (max-width: 576px) {
+  .family-section {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+  .family-content .lead {
+    font-size: 1rem;
+  }
 }

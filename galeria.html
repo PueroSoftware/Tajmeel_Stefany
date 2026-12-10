@@ -1,69 +1,210 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Galería de nuestros jabones artesanales y velas aromáticas. Descubre la variedad de productos naturales que ofrecemos." />
-  <meta name="keywords" content="galería productos, jabones fotos, velas imágenes, catálogo productos naturales" />
-  <meta property="og:title" content="Galería de Productos - Tajmeel Stefany" />
-  <meta property="og:description" content="Conoce nuestra colección completa de jabones y velas artesanales." />
-  <meta property="og:image" content="https://tajmeel-stefany.vercel.app/assets/galeria/glry1.webp" />
+  <meta name="description" content="Galería completa de jabones artesanales y velas aromáticas Tajmeel Stefany. 25 aromas organizados en 5 familias: Clásicos, Frutales, Herbales, Cereales y Tierra, Tipo Perfume." />
+  <meta name="keywords" content="galería jabones artesanales, catálogo aromas, jabones glicerina, velas aromáticas, productos naturales Ecuador" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tajmeel-stefany.vercel.app/galeria" />
+  <meta property="og:title" content="Galería - Tajmeel Stefany" />
+  <meta property="og:description" content="Descubre nuestras 5 familias de aromas: Clásicos, Frutales, Herbales, Cereales y Tierra, Tipo Perfume." />
+  <meta property="og:image" content="https://tajmeel-stefany.vercel.app/assets/img/og-image.jpg" />
+  <meta property="og:site_name" content="Tajmeel Stefany" />
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="Galería - Tajmeel Stefany" />
+  <meta property="twitter:description" content="25 aromas, 5 familias, una misma obsesión: ingredientes que cuidan." />
+  <meta property="twitter:image" content="https://tajmeel-stefany.vercel.app/assets/img/og-image.jpg" />
   <title>Galería | Tajmeel Stefany</title>
   <link rel="canonical" href="https://tajmeel-stefany.vercel.app/galeria" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico"/>
 
-  <!-- Igualar recursos a las otras páginas -->
+  <!-- Fuentes e iconos -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Estilos: base + galería -->
   <link href="css/base.css" rel="stylesheet"/>
   <link href="css/pages/galeria.css" rel="stylesheet"/>
+
+  <!-- JSON-LD: GalleryPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GalleryPage",
+    "name": "Galería de Productos Tajmeel Stefany",
+    "description": "Catálogo completo de 25 aromas artesanales organizados en 5 familias",
+    "url": "https://tajmeel-stefany.vercel.app/galeria",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tajmeel Stefany",
+      "url": "https://tajmeel-stefany.vercel.app/"
+    }
+  }
+  </script>
 </head>
 <body id="page-top">
-  <!-- Navigation (copiada de index.html para mantener logo y menú iguales) -->
-  <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
+  <!-- Navigation: transparente sobre hero → sólida al scroll -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav" style="background: transparent; transition: background var(--transition-base), box-shadow var(--transition-base);">
     <div class="container px-5">
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Abrir menú">
         <i class="bi-list"></i>
       </button>
-      <a href="/" target="_self" class="align-content-lg-around"><img src="assets/img/isologo.webp" alt="Logo Principal" width="160" height="130" id="Logo"/></a>
+      <a href="/" target="_self" aria-label="Tajmeel Stefany - Inicio">
+        <img src="assets/img/isologo.webp" alt="Logo Principal" width="160" height="130" id="Logo"/>
+      </a>
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav ms-auto me-4 my-3 my-lg-0">
           <li class="nav-item"><a class="nav-link me-lg-3" href="/">Home</a></li>
           <li class="nav-item"><a class="nav-link me-lg-3" href="/about">Nosotros</a></li>
-          <li class="nav-item"><a class="nav-link me-lg-3" href="/vcard1">Beneficios</a></li>
-          <li class="nav-item"><a class="nav-link me-lg-3" href="/galeria">Galería de Productos</a></li>
+          <li class="nav-item"><a class="nav-link me-lg-3" href="/vcard1">Jabones</a></li>
+          <li class="nav-item"><a class="nav-link me-lg-3" href="/galeria" aria-current="page">Galería</a></li>
           <li class="nav-item"><a class="nav-link me-lg-3" href="https://wa.me/593964039291?text=Hola,%20quiero%20información%20sobre%20sus%20productos" target="_blank">Tienda</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Main content -->
-  <main class="wrap" style="padding-top: 6.5rem;">
-    <div class="content-grid">
-      <!-- SLIDER 1 (se rellenará desde JSON) -->
-      <article class="gallery-item">
-        <div class="slider-wrapper" id="galeria_slider_a">
-          <div class="slider-track"></div>
-        </div>
-      </article>
-
-      <h1 class="section-title">Jabones Artesanales</h1>
-
-      <!-- SLIDER 2 (se rellenará desde JSON) -->
-      <article class="gallery-item">
-        <div class="slider-wrapper" id="galeria_slider_b">
-          <div class="slider-track"></div>
-        </div>
-      </article>
+  <!-- ===================================================================
+       HERO GALERÍA: estilo Shikō (masthead full-bleed + texto superpuesto)
+       =================================================================== -->
+  <header class="masthead" role="banner" style="min-height: 60vh; padding-top: var(--space-7);">
+    <div class="masthead-bg" aria-hidden="true">
+      <picture>
+        <source media="(min-width: 1025px)" srcset="assets/img/hero-desktop.webp" type="image/webp">
+        <source media="(max-width: 1024px)" srcset="assets/img/hero-mobile.webp" type="image/webp">
+        <img src="assets/img/hero-fallback.webp" alt="Jabones artesanales Tajmeel Stefany - Galería completa" width="1200" height="800" loading="eager" fetchpriority="high">
+      </picture>
     </div>
+    <div class="masthead-content">
+      <h1 class="display-1">Catálogo sensorial</h1>
+      <p class="lead">25 aromas, 5 familias, una misma obsesión: ingredientes que cuidan.</p>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       CONTENIDO: 5 secciones por familia (estilo editorial asimétrico)
+       =================================================================== -->
+  <main class="wrap" role="main">
+
+    <!-- FAMILIA 1: CLÁSICOS (vcard1) - Imagen izquierda, texto derecha -->
+    <section class="family-section" aria-labelledby="familia-clasicos">
+      <div class="family-grid">
+        <div class="family-image" style="order: 1;">
+          <img src="assets/vcard/floral1.webp" alt="Jabón Floral de glicerina con pétalos secos visibles" loading="lazy" width="800" height="1000">
+        </div>
+        <div class="family-content" style="order: 2;">
+          <span class="family-label">Familia 1</span>
+          <h2 id="familia-clasicos" class="section-title">Clásicos</h2>
+          <p class="lead">Jabones de glicerina transparente con botánicos reales suspendidos. Suaves, hidratantes y aromáticos.</p>
+          <ul class="family-list">
+            <li><strong>Floral</strong> — Pétalos secos, fragancia fresca y duradera</li>
+            <li><strong>Canela</strong> — Astillas de canela, cálido y especiado</li>
+            <li><strong>Lavanda</strong> — Ramitas de lavanda, calmante natural</li>
+            <li><strong>Rosa</strong> — Pétalos de rosa, delicado y floral</li>
+            <li><strong>Vainilla</strong> — Vainas de vainilla, dulce y envolvente</li>
+          </ul>
+          <a href="/vcard1" class="btn btn-secondary btn-family">Ver todos los clásicos →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILIA 2: FRUTALES (vcard2) - Imagen derecha, texto izquierda -->
+    <section class="family-section" aria-labelledby="familia-frutales">
+      <div class="family-grid">
+        <div class="family-image" style="order: 2;">
+          <img src="assets/vcard/maracuya1.webp" alt="Jabón Maracuyá con semillas y pulpa visible" loading="lazy" width="800" height="1000">
+        </div>
+        <div class="family-content" style="order: 1;">
+          <span class="family-label">Familia 2</span>
+          <h2 id="familia-frutales" class="section-title">Frutales</h2>
+          <p class="lead">Aromas vibrantes con vitamina C y antioxidantes. Energía natural para tu piel.</p>
+          <ul class="family-list">
+            <li><strong>Maracuyá</strong> — Tropical, ácido y refrescante</li>
+            <li><strong>Limón</strong> — Cítrico puro, astringente natural</li>
+            <li><strong>Naranja</strong> — Dulce y vitamina C</li>
+            <li><strong>Manzana</strong> — Crujiente y fresco</li>
+            <li><strong>Cereza</strong> — Dulce y antioxidante</li>
+          </ul>
+          <a href="/vcard2" class="btn btn-secondary btn-family">Ver todos los frutales →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILIA 3: HERBALES (vcard3) - Imagen izquierda, texto derecha -->
+    <section class="family-section" aria-labelledby="familia-herbales">
+      <div class="family-grid">
+        <div class="family-image" style="order: 1;">
+          <img src="assets/vcard/lavanda1.webp" alt="Jabón Lavanda con ramitas secas" loading="lazy" width="800" height="1000">
+        </div>
+        <div class="family-content" style="order: 2;">
+          <span class="family-label">Familia 3</span>
+          <h2 id="familia-herbales" class="section-title">Herbales</h2>
+          <p class="lead">Botánicos tradicionales con propiedades purificantes y calmantes.</p>
+          <ul class="family-list">
+            <li><strong>Pino</strong> — Fresco balsámico, respiración profunda</li>
+            <li><strong>Romero</strong> — Estimulante, mejora circulación</li>
+            <li><strong>Manzanilla</strong> — Antiinflamatorio, piel sensible</li>
+            <li><strong>Mático</strong> — Tradicional andino, reparador</li>
+            <li><strong>Aloe Vera</strong> — Hidratación profunda, regenerador</li>
+          </ul>
+          <a href="/vcard3" class="btn btn-secondary btn-family">Ver todos los herbales →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILIA 4: CEREALES Y TIERRA (vcard4) - Imagen derecha, texto izquierda -->
+    <section class="family-section" aria-labelledby="familia-cereales">
+      <div class="family-grid">
+        <div class="family-image" style="order: 2;">
+          <img src="assets/vcard/Coco3.webp" alt="Jabón Coco con fibra natural visible" loading="lazy" width="800" height="1000">
+        </div>
+        <div class="family-content" style="order: 1;">
+          <span class="family-label">Familia 4</span>
+          <h2 id="familia-cereales" class="section-title">Cereales y Tierra</h2>
+          <p class="lead">Ingredientes milenarios: exfoliación suave, nutrición profunda, detox natural.</p>
+          <ul class="family-list">
+            <li><strong>Arroz</strong> — Harina de arroz, iluminador</li>
+            <li><strong>Avena</strong> — Copos de avena, calmante y exfoliante</li>
+            <li><strong>Coco</strong> — Fibra y aceite, nutrición tropical</li>
+            <li><strong>Carbón Activo</strong> — Detox, purifica poros</li>
+            <li><strong>Lumbre</strong> — Ahumado, mineral, único</li>
+          </ul>
+          <a href="/vcard4" class="btn btn-secondary btn-family">Ver cereales y tierra →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILIA 5: TIPO PERFUME (vcard5) - Imagen izquierda, texto derecha -->
+    <section class="family-section" aria-labelledby="familia-perfumes">
+      <div class="family-grid">
+        <div class="family-image" style="order: 1;">
+          <img src="assets/vcard/invictus1.webp" alt="Jabón tipo perfume Invictus" loading="lazy" width="800" height="1000">
+        </div>
+        <div class="family-content" style="order: 2;">
+          <span class="family-label">Familia 5</span>
+          <h2 id="familia-perfumes" class="section-title">Tipo Perfume</h2>
+          <p class="lead">Fragancias icónicas recreadas en jabón artesanal. Lujo accesible, duración prolongada.</p>
+          <ul class="family-list">
+            <li><strong>Invictus</strong> — Marino, amaderado, victorioso</li>
+            <li><strong>Jockey Club</strong> — Clásico, fougère, elegante</li>
+            <li><strong>Kaiak Aero</strong> — Oceánico, fresco, aventurero</li>
+            <li><strong>Kaiak Citrus</strong> — Cítrico aromático, energía</li>
+            <li><strong>D&G</strong> — Floral amaderado, sofisticado</li>
+          </ul>
+          <a href="/vcard5" class="btn btn-secondary btn-family">Ver tipo perfume →</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Footer (igual que en las demás páginas) -->
-    <footer class="bg-black text-center py-3">
+  <!-- ===================================================================
+       FOOTER MÍNIMO (estilo Shikō: 1 línea centrada, logo Pucusoft)
+       =================================================================== -->
+  <footer class="bg-black text-center py-3" role="contentinfo">
     <div class="container px-5">
       <div class="text-white-50 small">
         <div class="mb-2">&copy; Pucusoft 2025.</div>
@@ -79,8 +220,8 @@
 
         <span>Derechos Reservados.</span>
         <span class="mx-1">&middot;</span>
-        <a href="https://pucusoft.netlify.app/">
-          <img class="app-badge" src="assets/img/LogoPucusoft.webp" alt="logo pucusoft" style="height: 2rem;" />
+        <a href="https://pucusoft.pages.dev/" class="text-white-50" target="_blank" rel="noopener">
+          <img class="footer-logo" src="assets/img/LogoPucusoft.webp" alt="Pucusoft - Desarrollo web" loading="lazy">
         </a>
       </div>
     </div>
@@ -88,59 +229,38 @@
 
   <!-- Scripts -->
   <script src="js/scripts.js"></script>
-  <script src="/js/galeria.js"></script>
 
+  <!-- Navbar scroll + mobile menu (inline, mismo que home) -->
   <script>
-    // Construye los sliders desde JSON y llama a initMarquee (expuesto por js/galeria.js)
-    async function buildGallery() {
-      try {
-        const res = await fetch('assets/galeria/galeria.json');
-        if (!res.ok) throw new Error('No se pudo cargar el JSON de la galería');
-        const data = await res.json();
-
-        const mappings = [
-          { id: 'galeria_slider_a', images: data.a || [], direction: 'rtl' },
-          { id: 'galeria_slider_b', images: data.b || [], direction: 'ltr' }
-        ];
-
-        mappings.forEach(m => {
-          const wrapper = document.getElementById(m.id);
-          if (!wrapper) return;
-          const track = wrapper.querySelector('.slider-track');
-          track.innerHTML = '';
-          m.images.forEach(src => {
-            const img = document.createElement('img');
-            img.className = 'slider-img-large';
-            img.src = src;
-            img.alt = '';
-            track.appendChild(img);
-          });
-          // duplicar para loop suave
-          m.images.forEach(src => {
-            const img = document.createElement('img');
-            img.className = 'slider-img-large';
-            img.src = src;
-            img.alt = '';
-            track.appendChild(img);
+    const navbar = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.background = 'var(--color-light)';
+        navbar.style.boxShadow = 'var(--shadow-sm)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.boxShadow = 'none';
+      }
+    });
+    // Mobile menu toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggler = document.querySelector('.navbar-toggler');
+      const collapse = document.getElementById('navbarResponsive');
+      if (toggler && collapse) {
+        toggler.addEventListener('click', () => {
+          collapse.classList.toggle('show');
+          toggler.setAttribute('aria-expanded', collapse.classList.contains('show'));
+        });
+        collapse.querySelectorAll('.nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            if (window.getComputedStyle(toggler).display !== 'none') {
+              collapse.classList.remove('show');
+              toggler.setAttribute('aria-expanded', 'false');
+            }
           });
         });
-
-        const allImgs = Array.from(document.querySelectorAll('.slider-wrapper img'));
-        await Promise.all(allImgs.map(im => im.complete ? Promise.resolve() : new Promise(r => im.addEventListener('load', r, { once: true }))));
-
-        if (window.initMarquee) {
-          window.initMarquee({ id: 'galeria_slider_a', direction: 'rtl', speed: 0.12, autoDots: false });
-          window.initMarquee({ id: 'galeria_slider_b', direction: 'ltr', speed: 0.12, autoDots: false });
-        } else {
-          console.warn('initMarquee no está disponible. Asegúrate de que /js/galeria.js se cargó correctamente.');
-        }
-
-      } catch (err) {
-        console.error('Error al construir la galería:', err);
       }
-    }
-
-    document.addEventListener('DOMContentLoaded', buildGallery);
+    });
   </script>
 </body>
 </html>
