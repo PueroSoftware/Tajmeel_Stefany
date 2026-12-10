@@ -160,11 +160,9 @@ header h1 {
 footer {
   margin-top: 3rem;
   padding: 1rem 0;
-  background-color: var(--color-dark) !important;
   color: var(--color-white);
+  /* background: var(--color-dark) viene de base.css */
 }
-footer * { background-color: transparent !important; }
-footer.bg-black { background-color: var(--color-dark) !important; }
 
 .footer-content {
   display: flex; flex-direction: column;

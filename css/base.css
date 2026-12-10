@@ -8,30 +8,35 @@
    -------------------------------------------------------------------------- */
 @layer tokens {
   :root {
-    /* ── Colores de marca ── */
-    --brand-900: #000000;
-    --brand-700: #465A56;   /* verde principal: botones, footer, enlaces activos */
-    --brand-500: #567c86;   /* secundario */
-    --brand-300: #6e807f;   /* acento */
-    --brand-100: #EADDCC;   /* claro (gradientes) */
+    /* ── Colores de marca (Shikō Beauty + terracota acento) ── */
+    --brand-50:   #FAF7F5;   /* fondo general (blanco cálido) */
+    --brand-100:  #F3EEEA;   /* secciones alternas */
+    --brand-200:  #E8DCD0;   /* tarjetas, bandas */
+    --brand-300:  #C6BFB1;   /* bordes, líneas */
+    --brand-400:  #A68876;   /* taupe: detalles, NO texto */
+    --brand-500:  #9D6856;   /* clay: hover */
+    --brand-600:  #823B25;   /* TERRACOTA: acento, badges */
+    --brand-700:  #5E5148;   /* botón principal */
+    --brand-800:  #3B3734;   /* texto alterno */
+    --brand-900:  #2D0D09;   /* footer + texto principal */
 
     /* ── Semánticos ── */
-    --color-primary:   var(--brand-700);
-    --color-secondary: var(--brand-500);
-    --color-accent:    var(--brand-300);
-    --color-dark:      var(--brand-900);
-    --color-light:     #f8f9fa;
+    --color-primary:   var(--brand-700);   /* botones principales */
+    --color-secondary: var(--brand-500);   /* botones secundarios */
+    --color-accent:    var(--brand-600);   /* terracota: badges, enlaces, hover */
+    --color-dark:      var(--brand-900);   /* footer, texto principal */
+    --color-light:     var(--brand-50);    /* fondo general */
     --color-white:     #ffffff;
-    --color-text:      #333333;
-    --color-text-soft: #666666;
-    --color-muted:     #6c757d;
+    --color-text:      var(--brand-900);   /* texto principal */
+    --color-text-soft: var(--brand-800);   /* texto secundario */
+    --color-muted:     var(--brand-400);   /* bordes, líneas suaves */
     --color-danger:    #dc3545;
     --color-success:   #198754;
     --color-info:      #0dcaf0;
 
     /* ── Tipografía ── */
     --font-body: 'Mulish', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --font-head: 'Kanit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-head: 'Cormorant Garamond', Georgia, serif;   /* serif editorial (Shikō style) */
     --font-mono: 'SF Mono', 'Fira Code', monospace;
 
     /* ── Espaciado (escala 4px) ── */
@@ -79,14 +84,6 @@
     /* ── Transiciones ── */
     --transition-fast: 150ms ease;
     --transition-base: 250ms ease;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-light: #1a1a1a;
-      --color-text: #f1f1f1;
-      --color-text-soft: #bbb;
-    }
   }
 }
 
@@ -297,7 +294,7 @@
 
   /* ── Iconos con degradado (portada) ── */
   .text-gradient {
-    background: linear-gradient(#2937F0, #9f1ae2);
+    background: linear-gradient(var(--brand-900), var(--brand-600));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -374,15 +371,15 @@
   .btn:disabled { opacity: .65; pointer-events: none; }
   .btn-lg { padding: var(--space-3) var(--space-6); font-size: 1.125rem; }
   .btn-home { width: 200px; height: 50px; background-color: var(--color-primary) !important; color: var(--color-white) !important; border-color: var(--color-primary) !important; }
-  .btn-home:hover { background-color: #3a4d48 !important; border-color: #3a4d48 !important; }
+  .btn-home:hover { background-color: #4a3e34 !important; border-color: #4a3e34 !important; }
   .btn-primary { background-color: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
-  .btn-primary:hover { background-color: #3a4d48; border-color: #3a4d48; }
+  .btn-primary:hover { background-color: #4a3e34; border-color: #4a3e34; }
   .btn-secondary { background-color: var(--color-secondary); border-color: var(--color-secondary); color: var(--color-white); }
-  .btn-secondary:hover { background-color: #4a6d77; border-color: #4a6d77; }
+  .btn-secondary:hover { background-color: #7d5242; border-color: #7d5242; }
   .btn-outline-secondary { color: var(--color-secondary); border-color: var(--color-secondary); background: transparent; }
   .btn-outline-secondary:hover { background-color: var(--color-secondary); color: var(--color-white); }
   .btn-link { color: var(--color-primary); text-decoration: underline; background: none; border: none; padding: 0; }
-  .btn-link:hover { color: #3a4d48; }
+  .btn-link:hover { color: #4a3e34; }
 
   .slider { position: relative; overflow: hidden; }
   .slider-wrapper { width: 100%; overflow: hidden; }

@@ -17,7 +17,7 @@
 
 /* Botón volver (usa .btn-link de base.css) */
 .contact-wrap a.btn-link {
-  color: var(--brand-300);
+  color: var(--color-accent);
   font-weight: 500;
   transition: color 0.3s ease;
 }

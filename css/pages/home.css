@@ -77,7 +77,7 @@
 }
 
 /* ── Texto .small color marca ─── */
-.small { color: var(--brand-300) !important; }
+.small { color: var(--color-text-soft) !important; }
 
 /* ── Sección animada (canvas) ─── */
 #seccion-animada {
@@ -85,7 +85,7 @@
   width: 100%;
   height: 400px;
   overflow: hidden;
-  background-color: var(--brand-500);
+  background-color: var(--color-primary);
 }
 #seccion-animada canvas {
   position: absolute; top: 0; left: 0;
@@ -99,10 +99,7 @@
   font-family: var(--font-body);
 }
 
-/* ── Footer home (fuerza negro) ─── */
-footer { background-color: var(--color-dark) !important; }
-footer * { background-color: transparent !important; }
-footer.bg-black { background-color: var(--color-dark) !important; }
+/* Footer ahora controlado por base.css via --color-dark (var(--brand-900)) */
 
 /* ── Botón flotante WhatsApp (verde WhatsApp, no marca) ─── */
 .contact-bubble {
@@ -184,10 +181,10 @@ footer.bg-black { background-color: var(--color-dark) !important; }
 @media (max-width: 900px) { .slider-wrapper { height: 300px; } }
 @media (max-width: 600px) { .slider-wrapper { height: 220px; } }
 
-/* ── Footer social home (hover azul marca) ─── */
+/* ── Footer social home (hover terracota) ─── */
 .social-icons { display: flex; justify-content: center; gap: 15px; }
 .social-link { color: white; font-size: 1.4rem; transition: color 0.3s ease, transform 0.3s ease; }
-.social-link:hover { color: var(--brand-300); transform: scale(1.2); }
+.social-link:hover { color: var(--color-accent); transform: scale(1.2); }
 
 /* ── Video hero circle (fondo gris) ─── */
 .masthead-device-mockup .circle { fill: #b0b0b0; }
