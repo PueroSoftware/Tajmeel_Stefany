@@ -435,6 +435,7 @@
   footer .text-center { text-align: center !important; }
 
   .app-badge { width: 60px; height: auto; }
+  .footer-logo { height: 2.5rem; width: auto; max-width: 120px; }
 }
 
 /* --------------------------------------------------------------------------
