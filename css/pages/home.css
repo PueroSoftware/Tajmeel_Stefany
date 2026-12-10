@@ -185,10 +185,10 @@
 @media (max-width: 900px) { .slider-wrapper { height: 300px; } }
 @media (max-width: 600px) { .slider-wrapper { height: 220px; } }
 
-/* ── Botón flotante WhatsApp ─── */
+/* ── Botón flotante WhatsApp (reducido) ─── */
 .contact-bubble {
-  position: fixed; bottom: 30px; right: 30px;
-  width: 60px; height: 60px;
+  position: fixed; bottom: 24px; right: 24px;
+  width: 50px; height: 50px;
   background: linear-gradient(135deg, #25d366, #128c7e);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -198,24 +198,26 @@
   transition: all 0.3s ease;
   animation: pulse 2s infinite;
 }
-.contact-bubble:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37,211,102,.4); }
-.contact-bubble i { font-size: 28px; color: white; }
+.contact-bubble:hover { transform: scale(1.08); box-shadow: 0 6px 16px rgba(37,211,102,.4); }
+.contact-bubble i { font-size: 24px; color: white; }
 @keyframes pulse {
   0%,100% { box-shadow: 0 4px 12px rgba(0,0,0,.3); }
   50% { box-shadow: 0 4px 20px rgba(37,211,102,.6); }
 }
 
-/* ── Modal contacto ─── */
+/* ── Modal contacto (reducido, fondo semitransparente) ─── */
 .contact-modal {
   display: none; position: fixed; inset: 0;
-  background: rgba(0,0,0,.7); z-index: 1100;
+  background: rgba(0,0,0,.55); z-index: 1100;
   align-items: center; justify-content: center;
 }
 .contact-modal.show { display: flex; animation: fadeIn 0.3s ease; }
 .contact-modal-content {
-  background: white; padding: 30px; border-radius: 20px;
-  max-width: 400px; width: 90%; position: relative;
+  background: rgba(255,255,255,.45); padding: 20px; border-radius: 16px;
+  max-width: 320px; width: 90%; position: relative;
   animation: slideUp 0.3s ease;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.3);
 }
 .close-modal {
   position: absolute; top: 15px; right: 15px;
@@ -239,9 +241,9 @@
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @media (max-width: 768px) {
-  .contact-bubble { width: 55px; height: 55px; bottom: 20px; right: 20px; }
-  .contact-bubble i { font-size: 24px; }
-  .contact-modal-content { padding: 15px; }
+  .contact-bubble { width: 46px; height: 46px; bottom: 18px; right: 18px; }
+  .contact-bubble i { font-size: 22px; }
+  .contact-modal-content { padding: 16px; max-width: 280px; }
 }
 
 /* ── Footer social home (hover terracota) ─── */
