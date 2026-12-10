@@ -79,8 +79,8 @@ function poblarCarruselAromas() {
     for (let i = 1; i <= 4; i++) {
       const src = `assets/vcard/${aroma.slug}${i}.webp`;
       html += `
-        <a href="/${aroma.vcard}" class="slider-img-large" aria-label="${aroma.nombre} - imagen ${i}">
-          <img src="${src}" alt="${aroma.nombre} - Jabón artesanal de glicerina" loading="lazy" width="400" height="400">
+        <a href="/${aroma.vcard}" aria-label="${aroma.nombre} - imagen ${i}">
+          <img class="slider-img-large" src="${src}" alt="${aroma.nombre} - Jabón artesanal de glicerina" loading="lazy" width="400" height="400">
         </a>`;
     }
   });
